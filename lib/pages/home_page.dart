@@ -28,15 +28,22 @@ class HomePage extends StatelessWidget {
                   ),
                 ),
               ),
+
               Positioned(
                 left: 325,
                 top: 42,
-                child: const Icon(
-                  Icons.person,
-                  color: Colors.black,
-                  size: 42,
+                child: GestureDetector(
+                  onTap: () {
+                    Navigator.pushNamed(context, '/profile');
+                  },
+                  child: const Icon(
+                    Icons.person,
+                    color: Colors.black,
+                    size: 42,
+                  ),
                 ),
               ),
+
               Positioned(
                 left: 22,
                 top: 106,
@@ -61,6 +68,7 @@ class HomePage extends StatelessWidget {
                   child: Column(
                     children: [
                       _buildManualCard(
+                        context: context,
                         title: 'Design Logo',
                         description: 'Make logo for the mini project',
                         color: const Color(0xFFF76C6A),
@@ -72,8 +80,13 @@ class HomePage extends StatelessWidget {
 
               Positioned(
                 left: 285,
-                top: 620, 
-                child: PlusCircle(),
+                top: 620,
+                child: GestureDetector(
+                  onTap: () {
+                    Navigator.pushNamed(context, '/add');
+                  },
+                  child: PlusCircle(),
+                ),
               ),
             ],
           ),
@@ -83,62 +96,69 @@ class HomePage extends StatelessWidget {
   }
 
   Widget _buildManualCard({
+    required BuildContext context,
     required String title,
     required String description,
     required Color color,
   }) {
-    return Container(
-      width: 327,
-      height: 105,
-      decoration: ShapeDecoration(
-        color: color,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
+    return GestureDetector(
+      onTap: () {
+        Navigator.pushNamed(context, '/detail');
+      },
+      child: Container(
+        width: 327,
+        height: 105,
+        margin: const EdgeInsets.only(bottom: 20),
+        decoration: ShapeDecoration(
+          color: color,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
         ),
-      ),
-      child: Stack(
-        children: [
-          Positioned(
-            left: 16,
-            top: 14,
-            child: Text(
-              title,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 18,
-                fontFamily: 'Montserrat',
-                fontWeight: FontWeight.w700,
-                letterSpacing: 0.5,
-              ),
-            ),
-          ),
-          Positioned(
-            right: 16,
-            top: 14,
-            child: const Icon(
-              Icons.access_time,
-              color: Colors.white,
-              size: 18,
-            ),
-          ),
-          Positioned(
-            left: 16,
-            top: 42,
-            child: SizedBox(
-              width: 250,
+        child: Stack(
+          children: [
+            Positioned(
+              left: 16,
+              top: 14,
               child: Text(
-                description,
+                title,
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 14,
+                  fontSize: 18,
                   fontFamily: 'Montserrat',
-                  fontWeight: FontWeight.w400,
-                  height: 1.4,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 0.5,
                 ),
               ),
             ),
-          ),
-        ],
+            Positioned(
+              right: 16,
+              top: 14,
+              child: const Icon(
+                Icons.access_time,
+                color: Colors.white,
+                size: 18,
+              ),
+            ),
+            Positioned(
+              left: 16,
+              top: 42,
+              child: SizedBox(
+                width: 250,
+                child: Text(
+                  description,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 14,
+                    fontFamily: 'Montserrat',
+                    fontWeight: FontWeight.w400,
+                    height: 1.4,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -158,14 +178,10 @@ class PlusCircle extends StatelessWidget {
             color: Color(0x3F000000),
             blurRadius: 4,
             offset: Offset(0, 4),
-          )
+          ),
         ],
       ),
-      child: const Icon(
-        Icons.add,
-        color: Colors.white,
-        size: 48,
-      ),
+      child: const Icon(Icons.add, color: Colors.white, size: 48),
     );
   }
 }

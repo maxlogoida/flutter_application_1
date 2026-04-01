@@ -14,21 +14,29 @@ class DetailTodoPage extends StatelessWidget {
             Positioned(
               left: 20,
               top: 20,
-              child: const Icon(
-                Icons.arrow_back_ios,
-                color: Colors.black,
-                size: 24,
+              child: GestureDetector(
+                onTap: () {
+                  Navigator.pop(context);
+                },
+                child: const Icon(
+                  Icons.arrow_back_ios,
+                  color: Colors.black,
+                  size: 24,
+                ),
               ),
             ),
 
             Positioned(
-              right: 20, 
+              right: 20,
               top: 20,
               child: SvgPicture.asset(
                 'web/icons/trash.svg',
                 width: 24,
                 height: 24,
-                colorFilter: const ColorFilter.mode(Colors.black, BlendMode.srcIn),
+                colorFilter: const ColorFilter.mode(
+                  Colors.black,
+                  BlendMode.srcIn,
+                ),
               ),
             ),
 

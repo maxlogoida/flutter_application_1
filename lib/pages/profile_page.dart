@@ -7,7 +7,7 @@ class ProfilePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: SafeArea( 
+      body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Stack(
@@ -16,17 +16,24 @@ class ProfilePage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const SizedBox(height: 24),
-                  const Text(
-                    'TO DO LIST',
-                    style: TextStyle(
-                      color: Color(0xFFF79E89),
-                      fontSize: 20,
-                      fontFamily: 'Montserrat',
-                      fontWeight: FontWeight.w700,
+
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.pushNamed(context, '/home');
+                    },
+                    child: const Text(
+                      'TO DO LIST',
+                      style: TextStyle(
+                        color: Color(0xFFF79E89),
+                        fontSize: 20,
+                        fontFamily: 'Montserrat',
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
+
                   const SizedBox(height: 60),
-                  
+
                   Center(
                     child: Container(
                       width: double.infinity,
@@ -52,23 +59,32 @@ class ProfilePage extends StatelessWidget {
               Positioned(
                 left: 0,
                 right: 0,
-                bottom: 40, 
-                child: Container(
-                  height: 48,
-                  decoration: ShapeDecoration(
-                    color: const Color(0xFFF79E89),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                bottom: 40,
+                child: GestureDetector(
+                  onTap: () {
+                    Navigator.pushNamedAndRemoveUntil(
+                      context,
+                      '/',
+                      (route) => false,
+                    );
+                  },
+                  child: Container(
+                    height: 48,
+                    decoration: ShapeDecoration(
+                      color: const Color(0xFFF79E89),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                     ),
-                  ),
-                  child: const Center(
-                    child: Text(
-                      'LOG OUT',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 14,
-                        fontFamily: 'Montserrat',
-                        fontWeight: FontWeight.w700,
+                    child: const Center(
+                      child: Text(
+                        'LOG OUT',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 14,
+                          fontFamily: 'Montserrat',
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                   ),
@@ -94,7 +110,7 @@ class ProfilePage extends StatelessWidget {
             fontWeight: FontWeight.w400,
           ),
         ),
-        Flexible( 
+        Flexible(
           child: Text(
             value,
             textAlign: TextAlign.right,

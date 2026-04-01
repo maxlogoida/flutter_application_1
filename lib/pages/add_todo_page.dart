@@ -12,23 +12,30 @@ class AddTodoPage extends StatelessWidget {
           Positioned(
             left: 22,
             top: 46,
-            child: const Text(
-              'TO DO LIST',
-              style: TextStyle(
-                color: Color(0xFFF79E89),
-                fontSize: 18,
-                fontFamily: 'Montserrat',
-                fontWeight: FontWeight.w700,
+            child: GestureDetector(
+              onTap: () {
+                Navigator.pushReplacementNamed(context, '/home');
+              },
+              child: const Text(
+                'TO DO LIST',
+                style: TextStyle(
+                  color: Color(0xFFF79E89),
+                  fontSize: 18,
+                  fontFamily: 'Montserrat',
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
           ),
+
           Positioned(
-            right: 22, 
+            right: 22,
             top: 30,
-            child: const Icon(
-              Icons.person,
-              color: Colors.black,
-              size: 50,
+            child: GestureDetector(
+              onTap: () {
+                Navigator.pushNamed(context, '/profile');
+              },
+              child: const Icon(Icons.person, color: Colors.black, size: 50),
             ),
           ),
 
@@ -47,8 +54,11 @@ class AddTodoPage extends StatelessWidget {
                   ),
                 ),
               ),
-              child: SingleChildScrollView( 
-                padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 40),
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 25,
+                  vertical: 40,
+                ),
                 child: Column(
                   children: [
                     _buildManualInput(hint: 'Title', height: 48),
@@ -57,24 +67,29 @@ class AddTodoPage extends StatelessWidget {
                     const SizedBox(height: 16),
                     _buildManualInput(hint: 'Deadline (Optional)', height: 48),
                     const SizedBox(height: 72),
-                    
-                    Container(
-                      width: double.infinity, 
-                      height: 50,
-                      decoration: ShapeDecoration(
-                        color: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.pop(context);
+                      },
+                      child: Container(
+                        width: double.infinity,
+                        height: 50,
+                        decoration: ShapeDecoration(
+                          color: Colors.white,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
                         ),
-                      ),
-                      child: const Center(
-                        child: Text(
-                          'ADD TO DO',
-                          style: TextStyle(
-                            color: Color(0xFFF79E89),
-                            fontSize: 20,
-                            fontFamily: 'Montserrat',
-                            fontWeight: FontWeight.w700,
+                        child: const Center(
+                          child: Text(
+                            'ADD TO DO',
+                            style: TextStyle(
+                              color: Color(0xFFF79E89),
+                              fontSize: 20,
+                              fontFamily: 'Montserrat',
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                         ),
                       ),
@@ -91,10 +106,10 @@ class AddTodoPage extends StatelessWidget {
 
   Widget _buildManualInput({required String hint, required double height}) {
     return Container(
-      width: double.infinity, 
+      width: double.infinity,
       height: height,
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.1), 
+        color: Colors.white.withOpacity(0.1),
         border: Border.all(width: 1, color: Colors.white.withOpacity(0.5)),
         borderRadius: BorderRadius.circular(12),
       ),
